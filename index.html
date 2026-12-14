@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="价脉 Price Pulse：从客户基础报价数据到平台竞拍参考价监控的 FDE 最小闭环试点。"
+    />
+    <title>价脉 Price Pulse · 平台竞拍参考价监控</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./assets/app.css?v=20261214-1" />
+    <link rel="stylesheet" href="./assets/admin-shell.css?v=20261214-1" />
+  </head>
+  <body class="admin-body">
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+    <div
+      class="admin-shell"
+      id="admin-shell"
+      data-storage-key="price-pulse-shell-collapsed"
+    >
+      <aside class="admin-sider" id="admin-sider" aria-label="后台菜单">
+        <div class="admin-sider-brand">
+          <a class="admin-brand" href="#/overview" aria-label="价脉行情总览">
+            <span class="admin-brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 13h4l2.4-6 4.2 11 2.4-5H21" />
+              </svg>
+            </span>
+            <span class="admin-brand-text">
+              <strong>价脉 Price Pulse</strong>
+              <small>MARKET INTELLIGENCE</small>
+            </span>
+          </a>
+          <button class="admin-sider-close" id="admin-sider-close" type="button" aria-label="关闭菜单">×</button>
+        </div>
+
+        <nav class="admin-menu" aria-label="主导航">
+          <div class="admin-menu-group" aria-labelledby="menu-group-workbench">
+            <div class="admin-menu-group-title" id="menu-group-workbench">工作台</div>
+            <a class="admin-menu-item nav-item" href="#/overview" data-nav="overview" title="行情总览">
+              <span class="admin-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V9M10 18V5M16 18v-7M22 18H2" /><path d="m5.5 7.5 5-2.5 5 4 4-3" /></svg>
+              </span>
+              <span class="admin-menu-label">行情总览</span>
+            </a>
+            <a class="admin-menu-item nav-item" href="#/brands" data-nav="brands" title="品牌监控">
+              <span class="admin-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /><path d="M3 7.5 8 5l4 2.5L20 3" /></svg>
+              </span>
+              <span class="admin-menu-label">品牌监控</span>
+            </a>
+            <a class="admin-menu-item nav-item" href="#/models" data-nav="models" title="机型榜">
+              <span class="admin-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2" /><path d="M10 6h4M10 18h4" /><path d="M3 8h3M18 8h3M3 16h3M18 16h3" /></svg>
+              </span>
+              <span class="admin-menu-label">机型榜</span>
+              <span class="admin-menu-extra" id="menu-model-count">16</span>
+            </a>
+            <a class="admin-menu-item nav-item" href="#/quotes" data-nav="quotes" title="当日报价单">
+              <span class="admin-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z" /><path d="M9 8h6M9 12h6M9 16h4" /></svg>
+              </span>
+              <span class="admin-menu-label">当日报价单</span>
+            </a>
+          </div>
+
+          <div class="admin-menu-group" aria-labelledby="menu-group-config">
+            <div class="admin-menu-group-title" id="menu-group-config">配置</div>
+            <a class="admin-menu-item nav-item" href="#/ingest" data-nav="ingest" title="数据接入">
+              <span class="admin-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5" /><path d="M5 19h14" /></svg>
+              </span>
+              <span class="admin-menu-label">数据接入</span>
+            </a>
+            <a class="admin-menu-item nav-item" href="#/metrics" data-nav="metrics" title="指标口径">
+              <span class="admin-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h16" /><circle cx="8" cy="5" r="1.4" fill="currentColor" stroke="none" /><circle cx="15" cy="12" r="1.4" fill="currentColor" stroke="none" /><circle cx="10" cy="19" r="1.4" fill="currentColor" stroke="none" /></svg>
+              </span>
+              <span class="admin-menu-label">指标口径</span>
+            </a>
+          </div>
+
+          <div class="admin-menu-group" aria-labelledby="menu-group-rules">
+            <div class="admin-menu-group-title" id="menu-group-rules">规则与事件</div>
+            <a class="admin-menu-item nav-item" href="#/tasks" data-nav="tasks" title="运营待办">
+              <span class="admin-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11" /><path d="m3 6 1.2 1.2L6 5.5M3 12l1.2 1.2L6 11.5M3 18l1.2 1.2L6 17.5" /></svg>
+              </span>
+              <span class="admin-menu-label">运营待办</span>
+              <span class="admin-menu-extra" id="menu-task-count">0</span>
+            </a>
+            <a class="admin-menu-item nav-item" href="#/quality" data-nav="quality" title="数据体检">
+              <span class="admin-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.4 2.9 7.7 7.5 9.5 4.6-1.8 7.5-5.1 7.5-9.5V6L12 3Z" /><path d="m8.5 12 2.2 2.2 4.8-4.8" /></svg>
+              </span>
+              <span class="admin-menu-label">数据体检</span>
+              <span class="admin-menu-extra" id="menu-quality-count">0</span>
+            </a>
+          </div>
+
+          <div class="admin-menu-group" aria-labelledby="menu-group-trace">
+            <div class="admin-menu-group-title" id="menu-group-trace">验证与追溯</div>
+            <a class="admin-menu-item nav-item" href="#/lineage" data-nav="lineage" title="数据血缘">
+              <span class="admin-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="5" r="2" /><circle cx="19" cy="7" r="2" /><circle cx="12" cy="19" r="2" /><path d="m6.7 6.2 10.6.6M6.3 6.6l4.6 10.8M18.2 8.8l-5 8.2" /></svg>
+              </span>
+              <span class="admin-menu-label">数据血缘</span>
+            </a>
+            <a class="admin-menu-item nav-item" href="#/pilot" data-nav="pilot" title="试点验收">
+              <span class="admin-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3.5 7.5 12 12l8.5-4.5L12 3Z" /><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16.5 12 21l8.5-4.5" /></svg>
+              </span>
+              <span class="admin-menu-label">试点验收</span>
+            </a>
+          </div>
+        </nav>
+
+        <div class="admin-sider-footer">
+          <div class="admin-sider-status">
+            <span>数据版本</span>
+            <strong id="sider-data-version">PP-DEMO</strong>
+          </div>
+          <div class="admin-sider-status">
+            <span>运行状态</span>
+            <strong><i aria-hidden="true"></i>静态试点</strong>
+          </div>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-header">
+          <div class="admin-header-left">
+            <button
+              class="admin-sidebar-trigger"
+              id="admin-sidebar-trigger"
+              type="button"
+              aria-controls="admin-sider"
+              aria-expanded="true"
+              aria-label="收起菜单"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+            </button>
+            <div class="admin-header-title" id="admin-header-title">行情总览</div>
+            <span class="admin-header-divider" aria-hidden="true"></span>
+            <span class="admin-env"><i aria-hidden="true"></i><span>试点环境</span></span>
+          </div>
+          <div class="admin-header-right">
+            <span class="admin-demo-badge">脱敏演示</span>
+            <button class="button button-quiet" id="top-copy-brief" type="button">复制简报</button>
+            <button class="button button-primary" id="top-open-ingest" type="button">导入数据</button>
+            <div class="admin-user" aria-label="当前用户：行情运营">
+              <span class="admin-avatar" aria-hidden="true">运</span>
+              <span class="admin-user-name">行情运营</span>
+            </div>
+          </div>
+        </header>
+
+        <main class="workspace admin-workspace" id="main-content" tabindex="-1">
+          <div class="pp-topline">
+            <div class="context-line">
+              <div class="breadcrumb" id="pp-breadcrumb" aria-label="面包屑">
+                <span>价脉</span><b>工作台</b><span>行情总览</span>
+              </div>
+            </div>
+            <div class="pp-reference-strip" role="note">
+              <span class="pp-reference-main">
+                <i aria-hidden="true"></i>
+                <strong>参考价 · 非成交价</strong>
+                <span>平台竞拍参考价，不代表全行业成交价</span>
+              </span>
+              <span class="pp-reference-secondary">脱敏静态试点 · 未接入真实后端 / SSO / 生产数据</span>
+            </div>
+          </div>
+
+          <div id="app-view" aria-live="polite"></div>
+        </main>
+      </div>
+
+      <button class="admin-mask" id="admin-mask" type="button" aria-label="关闭菜单"></button>
+    </div>
+
+    <div class="pp-drawer-layer" id="model-drawer-layer" hidden>
+      <button class="pp-drawer-scrim" type="button" data-close-drawer aria-label="关闭详情"></button>
+      <section
+        class="pp-drawer"
+        id="model-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="drawer-title"
+        tabindex="-1"
+      >
+        <button
+          class="pp-drawer-resize"
+          id="drawer-resize-handle"
+          type="button"
+          aria-label="拖拽或使用方向键调整详情宽度，双击恢复默认"
+          title="拖拽调整宽度，双击恢复"
+        ></button>
+        <div id="drawer-content"></div>
+      </section>
+    </div>
+
+    <div class="pp-modal-layer" id="task-modal-layer" hidden>
+      <button class="pp-modal-scrim" type="button" data-close-modal aria-label="关闭弹窗"></button>
+      <section
+        class="pp-modal"
+        id="task-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="task-modal-title"
+        tabindex="-1"
+      >
+        <div id="task-modal-content"></div>
+      </section>
+    </div>
+
+    <div class="pp-toast" id="pp-toast" role="status" aria-live="polite"></div>
+
+    <script src="./assets/demo-data.js?v=20261214-1"></script>
+    <script src="./assets/metrics-engine.js?v=20261214-1"></script>
+    <script src="./assets/import-validator.js?v=20261214-1"></script>
+    <script src="./assets/metric-dictionary.js?v=20261214-1"></script>
+    <script src="./assets/admin-shell.js?v=20261214-1"></script>
+    <script src="./assets/app.js?v=20261214-1"></script>
+  </body>
+</html>
