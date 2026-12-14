@@ -124,6 +124,7 @@ http://127.0.0.1:4190/
 
 ## 公网发布
 
-- 仓库：发布后更新
-- 公网评审站：发布后更新
-
+- 仓库：https://github.com/HBicon/price-pulse-fde-pilot
+- 公网评审站：https://hbicon.github.io/price-pulse-fde-pilot/
+- 部署方式：GitHub Pages Actions（`.github/workflows/pages.yml`）
+- 当前状态：已部署并通过公网访问验证
